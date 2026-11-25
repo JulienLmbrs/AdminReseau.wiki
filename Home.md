@@ -22,5 +22,14 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 * 
 * 
 
+### Liste des outils :
+
+* 
+* 
+* 
+
+## 3. Identification et description du problème
+
+## 4. Proposition de solution
 
 
