@@ -66,8 +66,10 @@ _preuve au niveau des logs:_
 
 ## 4. Proposition de solution
 
-**Correction du fichier named.conf du resolver**
+### **Correction du fichier named.conf du resolver:**
+
 <img width="388" height="207" alt="{136AF9E3-FB28-48C9-8B70-5F19E713972C}" src="https://github.com/user-attachments/assets/d46c00a6-0f76-4deb-a55d-ffaae78f636d" />
 
 _Preuve:_
+
 <img width="550" height="347" alt="{BA9C56E9-9613-4489-9A83-A4A0AE410799}" src="https://github.com/user-attachments/assets/9d95893d-e2d3-4856-9001-97c05c1af0f7" />
