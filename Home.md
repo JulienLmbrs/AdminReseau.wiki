@@ -4,6 +4,8 @@ Cet exercice se base sur un réseau similaire au réseau des TPs.
 
 Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de problèmes de connexion Internet ou d'accès aux services de l'entreprise.  A vous d'analyser la situation, de collecter les symptômes pour comprendre le problème puis de corriger les configurations. 
 
+***
+
 # Troubleshooting DNS
 
 * Auteur : Julien Lambrechts
