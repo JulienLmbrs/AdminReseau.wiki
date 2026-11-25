@@ -38,14 +38,14 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 
 Pour résoudre le problème, il faut d'abord l'identifier et pour ce faire j'ai utilisé netstats (sur DHCP, resolver et soa; netstat -tulnp) pour vérifier le deamon et le filtrage.
 
-<img width="665" height="418" alt="{25B332B5-11A5-4F56-9CC0-9010C5475447}" src="https://github.com/user-attachments/assets/0f4dcde2-eaab-4e0d-adb5-cdba1bde121a" />
-<img width="641" height="438" alt="{2F0406C8-B7E3-4314-B347-44B9016FFC3C}" src="https://github.com/user-attachments/assets/4e116522-c8ad-45a8-ad29-83535a62334f" />
-<img width="659" height="345" alt="{4BED94EF-4977-40A2-ACA3-8D541141E18D}" src="https://github.com/user-attachments/assets/a173a6d2-faf5-4198-84af-03a7b913d440" />
+<img width="603" height="99" alt="{66B53436-B5D4-4105-ACA9-188AF4C6B5A4}" src="https://github.com/user-attachments/assets/0321f92d-cd15-4423-93c5-da0f961ec824" />
+<img width="607" height="336" alt="{68B359DB-9F9E-4501-A3FA-7AB379D94C7E}" src="https://github.com/user-attachments/assets/86b93535-679d-43ff-a5ca-df3721a40f68" />
+<img width="605" height="252" alt="{07E1DCC5-917F-41BC-B1C9-2295AFDC3D2A}" src="https://github.com/user-attachments/assets/d24e71b1-8b5a-46c2-9521-ce2e976c080f" />
 
 
 Ensuite j'ai testé la configuration ip des clients.
 
-<img width="645" height="273" alt="{D5770CF2-64C5-4271-B207-A669C8B520F1}" src="https://github.com/user-attachments/assets/1025fc36-8863-4618-99c9-eedacf38bc22" />
+<img width="526" height="67" alt="{AF142F4E-62DA-4639-8903-422D7499E90F}" src="https://github.com/user-attachments/assets/8f8f01d0-619c-4ccf-a913-2a05e048810f" />
 <img width="602" height="174" alt="{E92B0577-D840-482F-94BE-FE691979CFBF}" src="https://github.com/user-attachments/assets/91f7e6ce-bb8c-43a0-bbed-e1626307a227" />
 
 
@@ -67,6 +67,7 @@ On va voir le fichier de configuration du resolver, on peut voir pourquoi le res
 _preuve au niveau des logs:_
 
 <img width="1120" height="133" alt="{27E3F769-FD6A-4A47-AD54-7DE6B35A8892}" src="https://github.com/user-attachments/assets/3d2bd97f-77fb-4792-97c7-0fc01a4f4d1a" />
+
 
 **Revenons sur le problème router <-> internet**
 
