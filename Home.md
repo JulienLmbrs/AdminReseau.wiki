@@ -33,23 +33,24 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 
 ## 3. Identification et description du problème
 
-Pour résoudre le problème, il faut d'abord l'identifier et pour ce faire j'ai utilisé netstats (sur DHCP, resolver et soa; netstat -tulnp) pour vérifier le deamon et le filtrage.
+Pour trouver la panne, j'ai utilisé la commande "netstat -tulnp" sur les serveurs dhcp, resolver et soa afin de vérifier si les daemons sont bien actifs et si ils écoutent sur les bons ports réseau.
+Ce qui confirme que les services fonctionnent normalement, ce n'est donc pas une panne liée à un service arrêté.
 
 <img width="603" height="99" alt="{66B53436-B5D4-4105-ACA9-188AF4C6B5A4}" src="https://github.com/user-attachments/assets/0321f92d-cd15-4423-93c5-da0f961ec824" />
 <img width="607" height="336" alt="{68B359DB-9F9E-4501-A3FA-7AB379D94C7E}" src="https://github.com/user-attachments/assets/86b93535-679d-43ff-a5ca-df3721a40f68" />
 <img width="605" height="252" alt="{07E1DCC5-917F-41BC-B1C9-2295AFDC3D2A}" src="https://github.com/user-attachments/assets/d24e71b1-8b5a-46c2-9521-ce2e976c080f" />
 
 
-Avec ces tests on se rends compte que le client reçoit bien une configuration IP valide (Il atteint la passerelle du routeur (.254), il reçoit une ip et voit le DNS) mais quand on essaie d'accéder aux services internes (via la commande "dig www.woodytoys.lab" et "dig mail.woodytoys.lab") on se rends compte qu'on n'y a pas accès.
+Avec ces tests on se rend compte que le client reçoit bien une configuration IP valide (Il atteint la passerelle du routeur (.254), il reçoit une ip et voit le DNS) mais quand on essaie d'accéder aux services internes (via la commande "dig www.woodytoys.lab" et "dig mail.woodytoys.lab") on voit qu'on n'y a pas accès.
 
 <img width="545" height="325" alt="{C481D644-D4F1-40ED-B9EA-A593FDA9C236}" src="https://github.com/user-attachments/assets/1ef65d1d-9afb-4e48-bf84-11e4ccb506df" />
 
 
 
-Cette capture WireShark confirme qu'il y a un problème avec la configuration du resolver.
+Cette capture Wireshark confirme que le problème vient de la configuration du serveur resolver, le client envoie bien une requête DNS a www.woodytoys.lab vers 192.168.0.2, mais le résolveur répond immédiatement par un code d'erreur Refused sans interroger le serveur soa.
 <img width="1070" height="30" alt="{C75C07A2-D1D3-415E-9499-E5770E1E5E87}" src="https://github.com/user-attachments/assets/57a5e916-99b1-4b14-8ef9-641906504b21" />
 
-On va voir le fichier de configuration du resolver, on peut voir pourquoi le resolver refuse toutes les requêtes des clients (pas d'autorisations ni de zones). C'est parce que il autorise le sous réseau 192.168.1.0 et pas notre sous réseau 192.168.0.0 .
+On va voir le fichier de configuration du resolver, on constate que les zones de transfert vers soa sont bien présentes, mais que la directive "allow-recursion" n'autorise que le sous-réseau 192.168.1.0/24 à la place de 192.168.0.0/24."
 
  <img width="363" height="36" alt="{84AD50BC-94EB-404A-979F-EE20D88DEDA6}" src="https://github.com/user-attachments/assets/fa1f8685-3b12-47e7-8b02-2f94869ac86c" />
 
@@ -66,6 +67,8 @@ Correction du fichier named.conf du resolver:
 
 <img width="388" height="207" alt="{136AF9E3-FB28-48C9-8B70-5F19E713972C}" src="https://github.com/user-attachments/assets/d46c00a6-0f76-4deb-a55d-ffaae78f636d" />
 
+
+J'ai utilisé la commande rndc reload pour redémarer le serveur.
 
 _Preuve:_
 
