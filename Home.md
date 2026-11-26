@@ -17,14 +17,12 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 * Le bug apparait quand un client appartenant au réseau interne essaye de joindre un service interne au réseau.
 
 <img width="546" height="332" alt="{4F28F87E-2FE3-43D4-952D-9FB81685884B}" src="https://github.com/user-attachments/assets/6452c37c-722d-4328-95fe-e69d1c59d84e" />
-<img width="609" height="152" alt="{92750D85-25DC-4883-A636-C504E7E4CA6F}" src="https://github.com/user-attachments/assets/f894bc4b-28f1-46e8-8b37-efca4074caa9" />
 
 
-* Le bug empêche donc les utilisateurs d'accéder à internet et aux ressources internes (malgré le fait qu'ils aient une bonne configuration IP).
+* Le bug empêche donc les utilisateurs d'accéder aux ressources internes.
 
 ## 2. Collecte des symptômes
 
-* DHCP OK
 * Pas d'accès aux services internes
 
 ### Liste des outils :
@@ -42,15 +40,10 @@ Pour résoudre le problème, il faut d'abord l'identifier et pour ce faire j'ai 
 <img width="605" height="252" alt="{07E1DCC5-917F-41BC-B1C9-2295AFDC3D2A}" src="https://github.com/user-attachments/assets/d24e71b1-8b5a-46c2-9521-ce2e976c080f" />
 
 
-Ensuite j'ai testé la configuration ip des clients.
-
-<img width="526" height="67" alt="{AF142F4E-62DA-4639-8903-422D7499E90F}" src="https://github.com/user-attachments/assets/8f8f01d0-619c-4ccf-a913-2a05e048810f" />
-<img width="602" height="174" alt="{E92B0577-D840-482F-94BE-FE691979CFBF}" src="https://github.com/user-attachments/assets/91f7e6ce-bb8c-43a0-bbed-e1626307a227" />
-
-
-Avec ce test on se rends compte que le client reçoit bien une configuration IP valide (Il atteint la passerelle du routeur (.254) et il reçoit une ip et voit le DNS) mais quand on essaie d'accéder aux services internes (via la commande "dig www.woodytoys.lab" et "dig mail.woodytoys.lab") on se rends compte qu'on n'y a pas accès.
+Avec ces tests on se rends compte que le client reçoit bien une configuration IP valide (Il atteint la passerelle du routeur (.254), il reçoit une ip et voit le DNS) mais quand on essaie d'accéder aux services internes (via la commande "dig www.woodytoys.lab" et "dig mail.woodytoys.lab") on se rends compte qu'on n'y a pas accès.
 
 <img width="545" height="325" alt="{C481D644-D4F1-40ED-B9EA-A593FDA9C236}" src="https://github.com/user-attachments/assets/1ef65d1d-9afb-4e48-bf84-11e4ccb506df" />
+
 
 
 Cette capture WireShark confirme qu'il y a un problème avec la configuration du resolver.
