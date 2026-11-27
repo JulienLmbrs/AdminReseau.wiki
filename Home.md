@@ -10,7 +10,7 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 
 * Auteur : Julien Lambrechts
 * Date : 25/11/2026
-* Usage des IAGs : /
+* Usage des IAGs : Utilisation de l'ia pour la correction/formulation de certaines parties du texte.
 
 ## 1. Bug Report
 
@@ -75,3 +75,7 @@ _Preuve:_
 
 
 J'ai utilisé la commande rndc reload pour redémarer le serveur après avoir modifier le fichier de configuration.
+
+## Utilisation de l'ia.
+
+J'ai utilisé Gemini pour corriger l'orthographe et la formulation de certaines phrases
