@@ -6,7 +6,7 @@ Dans la situation reprise dans le fichiers GNS3, le directeur se plaint de probl
 
 ***
 
-# Troubleshooting DNS
+# Troubleshooting DNS - situation 1
 
 * Auteur : Julien Lambrechts
 * Date : 25/11/2026
@@ -50,7 +50,7 @@ Avec ces tests on se rend compte que le client reçoit bien une configuration IP
 Cette capture Wireshark confirme que le problème vient de la configuration du serveur resolver, le client envoie bien une requête DNS a www.woodytoys.lab vers 192.168.0.2, mais le résolveur répond immédiatement par un code d'erreur Refused sans interroger le serveur soa.
 <img width="1070" height="30" alt="{C75C07A2-D1D3-415E-9499-E5770E1E5E87}" src="https://github.com/user-attachments/assets/57a5e916-99b1-4b14-8ef9-641906504b21" />
 
-On va voir le fichier de configuration du resolver, on constate que les zones de transfert vers soa sont bien présentes, mais que la directive "allow-recursion" n'autorise que le sous-réseau 192.168.1.0/24 à la place de 192.168.0.0/24."
+On va voir le fichier de configuration du resolver, on constate que les zones de transfert vers soa sont bien présentes, mais que la directive "allow-recursion" n'autorise que le sous-réseau 192.168.1.0/24 à la place de 192.168.0.0/24.
 
  <img width="363" height="36" alt="{84AD50BC-94EB-404A-979F-EE20D88DEDA6}" src="https://github.com/user-attachments/assets/fa1f8685-3b12-47e7-8b02-2f94869ac86c" />
 
@@ -63,7 +63,7 @@ _preuve au niveau des logs:_
 
 ### **Correction du problème services internes**
 
-Correction du fichier named.conf du resolver:
+Correction du fichier named.conf du resolver (remplacement de 192.169.1.0 par 192.168.0.0):
 
 <img width="388" height="207" alt="{136AF9E3-FB28-48C9-8B70-5F19E713972C}" src="https://github.com/user-attachments/assets/d46c00a6-0f76-4deb-a55d-ffaae78f636d" />
 
