@@ -64,7 +64,7 @@ Le bug se produit après avoir démarré les machines, le dhcp (via `dhcpd -d`) 
   <img width="605" height="252" alt="netstat soa" src="https://github.com/user-attachments/assets/d24e71b1-8b5a-46c2-9521-ce2e976c080f" />
 </p>
 
-**Déduction :** Sur `dhcp` et `soa`, les services écoutent déjà sur les bons ports. Sur `resolver`, `named` n'était pas lancé au premier test ; après démarrage, il écoute bien sur `192.168.0.2:53`. La panne n'est donc pas due à un démon arrêté ou un mauvais port d'écoute.
+**Déduction :** Sur `dhcp` et `soa`, les services écoutent déjà sur les bons ports. Sur `resolver`, `named` n'était pas lancé au premier test, après démarrage, il écoute bien sur `192.168.0.2:53`. La panne n'est donc pas due à un démon arrêté ou un mauvais port d'écoute.
 
 
 ### 3) **WireShark** (sur le lien entre `direction` et le switch):
